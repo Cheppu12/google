@@ -1,0 +1,106 @@
+<style>
+    .hero-carousel {
+        padding: 100px 20px;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    .section-wrapper {
+        max-width: 1400px;
+        margin: 80px auto;
+        padding: 0 40px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .hero-carousel {
+            padding: 60px 20px;
+        }
+
+        .hero-title {
+            font-size: 36px;
+        }
+
+        .section-wrapper {
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .category-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .category-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="hero-carousel">
+    <div>
+        <h1 class="hero-title">Winter Collection 2024</h1>
+        <p style="color: #B5B5B5; margin: 20px 0;">Discover premium comfort for the season</p>
+        <a href="/shop"
+            style="background: #47C1B1; border: none; padding: 16px 48px; border-radius: 50px; cursor: pointer; text-decoration: none; color: black; font-weight: bold; display: inline-block;">Shop
+            Now</a>
+    </div>
+</div>
+
+<section class="section-wrapper">
+    <h2 style="font-size: 32px; margin-bottom: 40px; text-align: center;">Shop by Category</h2>
+    <div class="category-grid">
+        <a href="/shop?category=Electronics" style="text-decoration:none;">
+            <div class="category-card"
+                style="background: #1A1A1A; height: 320px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                Electronics</div>
+        </a>
+        <a href="/shop?category=Fashion" style="text-decoration:none;">
+            <div class="category-card"
+                style="background: #1A1A1A; height: 320px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                Fashion</div>
+        </a>
+        <a href="/shop?category=Home" style="text-decoration:none;">
+            <div class="category-card"
+                style="background: #1A1A1A; height: 320px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                Home</div>
+        </a>
+        <a href="/shop?category=Accessories" style="text-decoration:none;">
+            <div class="category-card"
+                style="background: #1A1A1A; height: 320px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white;">
+                Accessories</div>
+        </a>
+    </div>
+</section>
+
+<section class="section-wrapper">
+    <h2 class="section-title" style="text-align:center; font-size:32px; margin-bottom:40px;">Featured Products</h2>
+    <div class="bestsellers-scroll"
+        style="display: flex; gap: 24px; overflow-x: auto; padding-bottom: 20px; -webkit-overflow-scrolling: touch;">
+        {{#each products}}
+        <div class="bestseller-card" style="min-width: 280px; background: #1A1A1A; border-radius: 12px; padding: 24px;">
+            <a href="/product/{{_id}}" style="text-decoration:none; color:inherit;">
+                <div class="bestseller-image"
+                    style="width:100%; height:200px; background:#2A2A2A; border-radius:8px; margin-bottom:16px;">
+                    <img src="{{imageUrl}}" alt="{{title}}"
+                        style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                </div>
+                <h3 class="bestseller-name" style="font-size:16px; margin-bottom:8px;">{{title}}</h3>
+                <p class="bestseller-price" style="color:#B5B5B5; font-weight:600;">${{price}}</p>
+            </a>
+        </div>
+        {{else}}
+        <p style="text-align:center; width:100%; color: #888;">No featured products yet.</p>
+        {{/each}}
+    </div>
+</section>

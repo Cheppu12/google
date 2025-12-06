@@ -1,0 +1,36 @@
+<h1>Product Management</h1>
+<a href="/admin/products/add" class="btn">+ Add New Product</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Category</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each products}}
+        <tr>
+            <td><img src="{{imageUrl}}" class="preview" alt="{{title}}"></td>
+            <td>{{title}}</td>
+            <td>${{price}}</td>
+            <td>{{stock}}</td>
+            <td>{{category}}</td>
+            <td>
+                <a href="/admin/products/edit/{{_id}}" class="btn"
+                    style="background: #2A2A2A; color: #FFF; padding: 6px 12px;">Edit</a>
+                <a href="/admin/products/delete/{{_id}}" class="btn btn-danger"
+                    onclick="return confirm('Are you sure?')" style="padding: 6px 12px;">Delete</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="6" style="text-align: center;">No products found.</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

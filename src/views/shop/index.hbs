@@ -1,0 +1,71 @@
+<style>
+    .shop-container {
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 0 40px;
+    }
+
+    .filters-container {
+        margin-bottom: 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 10px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .shop-container {
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+    }
+</style>
+
+<div class="shop-container">
+    <h1>Shop</h1>
+
+    <div class="filters-container">
+        <a href="/shop"
+            style="color: {{#unless currentCategory}}#47C1B1{{else}}#B5B5B5{{/unless}}; margin-right: 15px; text-decoration: none; display: inline-block;">All</a>
+        <a href="/shop?category=Electronics"
+            style="color: {{#if (eq currentCategory 'Electronics')}}#47C1B1{{else}}#B5B5B5{{/if}}; margin-right: 15px; text-decoration: none; display: inline-block;">Electronics</a>
+        <a href="/shop?category=Fashion"
+            style="color: {{#if (eq currentCategory 'Fashion')}}#47C1B1{{else}}#B5B5B5{{/if}}; margin-right: 15px; text-decoration: none; display: inline-block;">Fashion</a>
+        <a href="/shop?category=Home"
+            style="color: {{#if (eq currentCategory 'Home')}}#47C1B1{{else}}#B5B5B5{{/if}}; margin-right: 15px; text-decoration: none; display: inline-block;">Home</a>
+        <a href="/shop?category=Accessories"
+            style="color: {{#if (eq currentCategory 'Accessories')}}#47C1B1{{else}}#B5B5B5{{/if}}; margin-right: 15px; text-decoration: none; display: inline-block;">Accessories</a>
+    </div>
+
+    <div class="product-grid">
+        {{#each products}}
+        <div
+            style="background: #1A1A1A; border-radius: 12px; padding: 20px; transition: transform 0.3s; display: flex; flex-direction: column;">
+            <a href="/product/{{_id}}" style="text-decoration: none; color: white; flex: 1;">
+                <div
+                    style="aspect-ratio: 1/1; background: #2A2A2A; border-radius: 8px; margin-bottom: 15px; overflow: hidden;">
+                    <img src="{{imageUrl}}" alt="{{title}}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3 style="font-size: 18px; margin-bottom: 10px;">{{title}}</h3>
+                <p style="color: #47C1B1; font-weight: bold;">${{price}}</p>
+                <div style="margin-top: 15px;">
+                    <a href="/cart/add/{{_id}}"
+                        style="display: block; text-align: center; background: #2A2A2A; color: white; padding: 10px; border-radius: 6px; text-decoration: none;">Add
+                        to Cart</a>
+                </div>
+            </a>
+        </div>
+        {{else}}
+        <p>No products found in this category.</p>
+        {{/each}}
+    </div>
+</div>

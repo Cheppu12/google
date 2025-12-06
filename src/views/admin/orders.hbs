@@ -1,0 +1,56 @@
+<div style="padding: 0 20px;">
+    <h1>Manage Orders</h1>
+
+    <div class="table-container" style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px; min-width: 800px;">
+            <thead>
+                <tr style="border-bottom: 1px solid #2A2A2A; text-align: left;">
+                    <th style="padding: 12px;">Order ID/Date</th>
+                    <th style="padding: 12px;">User</th>
+                    <th style="padding: 12px;">Items</th>
+                    <th style="padding: 12px;">Total</th>
+                    <th style="padding: 12px;">Current Status</th>
+                    <th style="padding: 12px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each orders}}
+                <tr style="border-bottom: 1px solid #2A2A2A;">
+                    <td style="padding: 12px;">
+                        <div style="font-size: 12px; color: #888;">{{_id}}</div>
+                        <div>{{toDate createdAt}}</div>
+                    </td>
+                    <td style="padding: 12px;">
+                        <div>{{user.name}}</div>
+                        <div style="font-size: 12px; color: #888;">{{user.email}}</div>
+                    </td>
+                    <td style="padding: 12px;">
+                        {{#each items}}
+                        <div style="font-size: 12px;">{{this.qty}}x {{this.title}}</div>
+                        {{/each}}
+                    </td>
+                    <td style="padding: 12px;">${{totalAmount}}</td>
+                    <td style="padding: 12px;">{{status}}</td>
+                    <td style="padding: 12px;">
+                        <form action="/admin/orders/update" method="POST" style="display: flex; gap: 8px;">
+                            <input type="hidden" name="orderId" value="{{_id}}">
+                            <select name="status"
+                                style="padding: 6px; background: #1A1A1A; color: #fff; border: 1px solid #333; border-radius: 4px;">
+                                <option value="Processing" {{#if (eq status 'Processing' )}}selected{{/if}}>Processing
+                                </option>
+                                <option value="Shipped" {{#if (eq status 'Shipped' )}}selected{{/if}}>Shipped</option>
+                                <option value="Delivered" {{#if (eq status 'Delivered' )}}selected{{/if}}>Delivered
+                                </option>
+                                <option value="Cancelled" {{#if (eq status 'Cancelled' )}}selected{{/if}}>Cancelled
+                                </option>
+                            </select>
+                            <button type="submit" class="btn"
+                                style="padding: 6px 12px; font-size: 12px;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

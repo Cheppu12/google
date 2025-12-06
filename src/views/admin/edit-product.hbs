@@ -1,0 +1,38 @@
+<h1>Edit Product</h1>
+<form action="/admin/products/edit/{{product._id}}" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>Product Title</label>
+        <input type="text" name="title" value="{{product.title}}" required>
+    </div>
+    <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="4" required>{{product.description}}</textarea>
+    </div>
+    <div class="form-group">
+        <label>Price ($)</label>
+        <input type="number" name="price" step="0.01" value="{{product.price}}" required>
+    </div>
+    <div class="form-group">
+        <label>Stock Quantity</label>
+        <input type="number" name="stock" value="{{product.stock}}" required>
+    </div>
+    <div class="form-group">
+        <label>Category</label>
+        <select name="category">
+            <option value="Electronics" {{#if (eq product.category "Electronics" )}}selected{{/if}}>Electronics</option>
+            <option value="Fashion" {{#if (eq product.category "Fashion" )}}selected{{/if}}>Fashion</option>
+            <option value="Home" {{#if (eq product.category "Home" )}}selected{{/if}}>Home</option>
+            <option value="Accessories" {{#if (eq product.category "Accessories" )}}selected{{/if}}>Accessories</option>
+            <option value="Other" {{#if (eq product.category "Other" )}}selected{{/if}}>Other</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Current Image</label>
+        <img src="{{product.imageUrl}}" class="preview" style="width: 100px; height: 100px; margin-bottom: 10px;">
+    </div>
+    <div class="form-group">
+        <label>Change Image (Optional)</label>
+        <input type="file" name="image">
+    </div>
+    <button type="submit" class="btn">Update Product</button>
+</form>

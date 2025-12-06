@@ -1,0 +1,46 @@
+<div style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+    <h1>My Orders</h1>
+
+    <div class="table-container" style="overflow-x: auto;">
+        {{#if orders.length}}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px; min-width: 600px;">
+            <thead>
+                <tr style="border-bottom: 1px solid #2A2A2A; text-align: left;">
+                    <th style="padding: 12px;">Order ID</th>
+                    <th style="padding: 12px;">Date</th>
+                    <th style="padding: 12px;">Items</th>
+                    <th style="padding: 12px;">Total</th>
+                    <th style="padding: 12px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each orders}}
+                <tr style="border-bottom: 1px solid #2A2A2A;">
+                    <td style="padding: 12px; color: #B5B5B5; font-size: 14px;">{{_id}}</td>
+                    <td style="padding: 12px;">{{toDate createdAt}}</td> <!-- Need helper -->
+                    <td style="padding: 12px;">
+                        {{#each items}}
+                        <div style="font-size: 14px;">{{this.qty}}x {{this.title}}</div>
+                        {{/each}}
+                    </td>
+                    <td style="padding: 12px; color: #47C1B1; font-weight: bold;">${{totalAmount}}</td>
+                    <td style="padding: 12px;">
+                        <span style="
+                            padding: 4px 8px; 
+                            border-radius: 4px; 
+                            font-size: 12px;
+                            {{#if (eq status 'Processing')}}background: #333; color: #fff;{{/if}}
+                            {{#if (eq status 'Shipped')}}background: #0044cc; color: #fff;{{/if}}
+                            {{#if (eq status 'Delivered')}}background: #1a3f2a; color: #44ff88;{{/if}}
+                            {{#if (eq status 'Cancelled')}}background: #3f1a1a; color: #ff4444;{{/if}}
+                        ">{{status}}</span>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        {{else}}
+        <div style="padding: 40px; text-align: center; color: #888;">No orders found.</div>
+        {{/if}}
+    </div>
+</div>

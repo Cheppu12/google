@@ -1,0 +1,30 @@
+<div class="auth-container">
+    <h2>Login</h2>
+    {{#if success_msg}}
+    <div class="success">{{success_msg}}</div>
+    {{/if}}
+    {{#if error_msg}}
+    <div class="alert">{{error_msg}}</div>
+    {{/if}}
+    {{#if error}}
+    <div class="alert">{{error}}</div>
+    {{/if}}
+
+    <form action="/auth/login" method="POST">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-auth">Login</button>
+    </form>
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="/auth/google" style="color: #47C1B1;">Login with Google</a>
+    </div>
+    <div style="margin-top: 10px; text-align: center; color: #B5B5B5;">
+        Don't have an account? <a href="/auth/register" style="color: #FFF;">Register</a>
+    </div>
+</div>

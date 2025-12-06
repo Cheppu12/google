@@ -1,0 +1,68 @@
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+    .checkout-wrapper {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 0 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+    }
+
+    @media (max-width: 768px) {
+        .checkout-wrapper {
+            grid-template-columns: 1fr;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 30px;
+            display: flex;
+            flex-direction: column-reverse;
+            /* Show summary on top usually, but standard is bottom for checkout forms sometimes OR top. Let's keep form on top for simple flow? Or Summary first? Let's do Form First as previously designed but stacked. Actually better UX: Summary First on mobile so they know what they pay */
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="checkout-wrapper">
+
+    <div>
+        <h1>Checkout</h1>
+        <form id="payment-form">
+            <div id="payment-element">
+                <!--Stripe.js injects the Payment Element-->
+            </div>
+
+            <button id="submit"
+                style="background: #47C1B1; color: #000; padding: 16px 48px; border-radius: 50px; text-decoration: none; font-weight: bold; width: 100%; margin-top: 20px; border: none; cursor: pointer;">
+                <div class="spinner hidden" id="spinner"></div>
+                <span id="button-text">Pay now (${{cart.totalPrice}})</span>
+            </button>
+            <div id="payment-message" class="hidden" style="color: #ff4444; margin-top: 10px;"></div>
+        </form>
+    </div>
+
+    <div style="background: #1A1A1A; padding: 40px; border-radius: 12px; height: fit-content;">
+        <h2>Order Summary</h2>
+        {{#each cart.items}}
+        <div
+            style="display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #2A2A2A; padding-bottom: 15px;">
+            <div>
+                <div style="font-weight: bold;">{{this.title}}</div>
+                <div style="color: #B5B5B5; font-size: 14px;">Qty: {{this.qty}}</div>
+            </div>
+            <div>${{multiply this.price this.qty}}</div>
+        </div>
+        {{/each}}
+        <div
+            style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; margin-top: 20px;">
+            <div>Total</div>
+            <div style="color: #47C1B1;">${{cart.totalPrice}}</div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/checkout.js"></script>
+<script>
+    // Initialize stripe with key from server
+    initStripe('{{stripePublicKey}}', '{{clientSecret}}');
+</script>

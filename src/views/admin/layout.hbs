@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} | Admin Dashboard</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0D0D0D;
+            color: #FFF;
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+            flex-direction: row;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #1A1A1A;
+            border-right: 1px solid #2A2A2A;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            color: #47C1B1;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #B5B5B5;
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid #2A2A2A;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #FFF;
+            padding-left: 10px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid #2A2A2A;
+                box-sizing: border-box;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+                display: inline-block;
+                margin-right: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 15px;
+                border-bottom: none;
+                padding: 5px 0;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #47C1B1;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #2A2A2A;
+        }
+
+        th {
+            color: #B5B5B5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #B5B5B5;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #1A1A1A;
+            border: 1px solid #2A2A2A;
+            color: #FFF;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        img.preview {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .alert {
+            padding: 10px;
+            background: #3f1a1a;
+            border: 1px solid #ff4444;
+            color: #ffbfbf;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            padding: 10px;
+            background: #1a3f2a;
+            border: 1px solid #44ff88;
+            color: #bfffdf;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <a href="/admin/products">Products</a>
+        <a href="/admin/orders">Orders</a>
+        <a href="/">View Site</a>
+        <a href="/auth/logout">Logout</a>
+    </div>
+    <div class="content">
+        {{#if success_msg}} <div class="success">{{success_msg}}</div> {{/if}}
+        {{#if error_msg}} <div class="alert">{{error_msg}}</div> {{/if}}
+        {{{body}}}
+    </div>
+</body>
+
+</html>
